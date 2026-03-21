@@ -1,0 +1,209 @@
+spring:
+  application:
+    name: item-manager-backend
+
+  # 数据源配置
+  datasource:
+    url: jdbc:postgresql://localhost:5432/item_manager
+    username: ${DB_USERNAME:item_manager}
+    password: ${DB_PASSWORD:item_manager_password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA 配置
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+  # Flyway 迁移
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+
+  # Redis 配置
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+
+  # RabbitMQ 配置
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: /
+    listener:
+      simple:
+        concurrency: 5
+        max-concurrency: 10
+        prefetch: 10
+        retry:
+          enabled: true
+          initial-interval: 3000
+          multiplier: 2
+          max-attempts: 3
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # Jackson JSON 配置
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+    default-property-inclusion: non_null
+    date-format: "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+    time-zone: UTC
+
+  # 国际化配置
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/xml,text/plain
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# JWT 配置
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-here-must-be-at-least-32-characters-long}
+  access-token-expiration: 900000  # 15分钟
+  refresh-token-expiration: 604800000  # 7天
+  issuer: item-manager
+
+# MinIO 存储配置
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket-name: ${MINIO_BUCKET:item-images}
+
+# Meilisearch 配置
+meilisearch:
+  host: ${MEILISEARCH_HOST:http://localhost:7700}
+  api-key: ${MEILISEARCH_API_KEY:masterKey}
+  index-name: items
+
+# AI 服务配置
+ai-service:
+  url: ${AI_SERVICE_URL:http://localhost:8000}
+  timeout: 5000  # 5秒超时
+
+# 短信服务配置（存根）
+sms:
+  provider: ${SMS_PROVIDER:stub}
+  api-key: ${SMS_API_KEY:}
+  api-url: ${SMS_API_URL:}
+
+# Quartz 调度器配置
+spring.quartz:
+  job-store-type: jdbc
+  jdbc:
+    initialize-schema: never  # 使用 Flyway 管理表结构
+  properties:
+    org:
+      quartz:
+        scheduler:
+          instanceName: ItemManagerScheduler
+        jobStore:
+          tablePrefix: quartz.QRTZ_  # 使用 quartz schema
+          isClustered: true
+          clusterCheckinInterval: 10000
+        threadPool:
+          threadCount: 5
+
+# Actuator 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.itemmanager: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+
+# 应用自定义配置
+app:
+  # 验证规则
+  validation:
+    item-name-max-length: 100
+    item-notes-max-length: 500
+    quantity-min: 1
+    quantity-max: 999999
+    category-name-max-length: 50
+
+  # 分页配置
+  pagination:
+    default-page-size: 20
+    max-page-size: 100
+
+  # 提醒配置
+  reminder:
+    default-advance-days: 7
+    max-advance-days: 30
+
+  # 限流配置
+  rate-limit:
+    enabled: true
+    requests-per-minute: 60
+
+  # 账户删除保留期
+  account-deletion:
+    retention-days: 30
