@@ -1,0 +1,863 @@
+{
+  "global": {
+    "colors": {
+      "primary": {
+        "50": {
+          "value": "#eff6ff",
+          "type": "color",
+          "description": "Primary 50 - 最浅的蓝色"
+        },
+        "100": {
+          "value": "#dbeafe",
+          "type": "color"
+        },
+        "200": {
+          "value": "#bfdbfe",
+          "type": "color"
+        },
+        "300": {
+          "value": "#93c5fd",
+          "type": "color"
+        },
+        "400": {
+          "value": "#60a5fa",
+          "type": "color"
+        },
+        "500": {
+          "value": "#3b82f6",
+          "type": "color",
+          "description": "Primary 500 - 主色调"
+        },
+        "600": {
+          "value": "#2563eb",
+          "type": "color"
+        },
+        "700": {
+          "value": "#1d4ed8",
+          "type": "color"
+        },
+        "800": {
+          "value": "#1e40af",
+          "type": "color"
+        },
+        "900": {
+          "value": "#1e3a8a",
+          "type": "color"
+        },
+        "950": {
+          "value": "#172554",
+          "type": "color",
+          "description": "Primary 950 - 最深的蓝色"
+        }
+      },
+      "secondary": {
+        "50": {
+          "value": "#ecfeff",
+          "type": "color"
+        },
+        "100": {
+          "value": "#cffafe",
+          "type": "color"
+        },
+        "200": {
+          "value": "#a5f3fc",
+          "type": "color"
+        },
+        "300": {
+          "value": "#67e8f9",
+          "type": "color"
+        },
+        "400": {
+          "value": "#22d3ee",
+          "type": "color"
+        },
+        "500": {
+          "value": "#06b6d4",
+          "type": "color",
+          "description": "Secondary 500 - 辅助色"
+        },
+        "600": {
+          "value": "#0891b2",
+          "type": "color"
+        },
+        "700": {
+          "value": "#0e7490",
+          "type": "color"
+        },
+        "800": {
+          "value": "#155e75",
+          "type": "color"
+        },
+        "900": {
+          "value": "#164e63",
+          "type": "color"
+        },
+        "950": {
+          "value": "#083344",
+          "type": "color"
+        }
+      },
+      "success": {
+        "50": {
+          "value": "#f0fdf4",
+          "type": "color"
+        },
+        "500": {
+          "value": "#22c55e",
+          "type": "color",
+          "description": "Success 500 - 成功状态"
+        },
+        "600": {
+          "value": "#16a34a",
+          "type": "color"
+        },
+        "900": {
+          "value": "#14532d",
+          "type": "color"
+        }
+      },
+      "warning": {
+        "50": {
+          "value": "#fff7ed",
+          "type": "color"
+        },
+        "500": {
+          "value": "#f97316",
+          "type": "color",
+          "description": "Warning 500 - 警告状态"
+        },
+        "600": {
+          "value": "#ea580c",
+          "type": "color"
+        },
+        "900": {
+          "value": "#7c2d12",
+          "type": "color"
+        }
+      },
+      "error": {
+        "50": {
+          "value": "#fef2f2",
+          "type": "color"
+        },
+        "500": {
+          "value": "#ef4444",
+          "type": "color",
+          "description": "Error 500 - 错误状态"
+        },
+        "600": {
+          "value": "#dc2626",
+          "type": "color"
+        },
+        "900": {
+          "value": "#7f1d1d",
+          "type": "color"
+        }
+      },
+      "neutral": {
+        "50": {
+          "value": "#fafafa",
+          "type": "color"
+        },
+        "100": {
+          "value": "#f4f4f5",
+          "type": "color"
+        },
+        "200": {
+          "value": "#e4e4e7",
+          "type": "color"
+        },
+        "300": {
+          "value": "#d4d4d8",
+          "type": "color"
+        },
+        "400": {
+          "value": "#a1a1aa",
+          "type": "color"
+        },
+        "500": {
+          "value": "#71717a",
+          "type": "color"
+        },
+        "600": {
+          "value": "#52525b",
+          "type": "color"
+        },
+        "700": {
+          "value": "#3f3f46",
+          "type": "color"
+        },
+        "800": {
+          "value": "#27272a",
+          "type": "color"
+        },
+        "900": {
+          "value": "#18181b",
+          "type": "color"
+        },
+        "950": {
+          "value": "#09090b",
+          "type": "color"
+        }
+      }
+    },
+    "fontFamilies": {
+      "sans": {
+        "value": "Inter",
+        "type": "fontFamilies"
+      },
+      "mono": {
+        "value": "JetBrains Mono",
+        "type": "fontFamilies"
+      }
+    },
+    "lineHeights": {
+      "tight": {
+        "value": "1.1",
+        "type": "lineHeights"
+      },
+      "normal": {
+        "value": "1.5",
+        "type": "lineHeights"
+      },
+      "relaxed": {
+        "value": "1.6",
+        "type": "lineHeights"
+      }
+    },
+    "letterSpacing": {
+      "tighter": {
+        "value": "-0.02em",
+        "type": "letterSpacing"
+      },
+      "tight": {
+        "value": "-0.01em",
+        "type": "letterSpacing"
+      },
+      "normal": {
+        "value": "0",
+        "type": "letterSpacing"
+      },
+      "wide": {
+        "value": "0.01em",
+        "type": "letterSpacing"
+      }
+    },
+    "fontWeights": {
+      "regular": {
+        "value": "400",
+        "type": "fontWeights"
+      },
+      "medium": {
+        "value": "500",
+        "type": "fontWeights"
+      },
+      "semibold": {
+        "value": "600",
+        "type": "fontWeights"
+      },
+      "bold": {
+        "value": "700",
+        "type": "fontWeights"
+      }
+    },
+    "fontSizes": {
+      "xs": {
+        "value": "0.75rem",
+        "type": "fontSizes",
+        "description": "12px"
+      },
+      "sm": {
+        "value": "0.875rem",
+        "type": "fontSizes",
+        "description": "14px"
+      },
+      "base": {
+        "value": "1rem",
+        "type": "fontSizes",
+        "description": "16px"
+      },
+      "lg": {
+        "value": "1.125rem",
+        "type": "fontSizes",
+        "description": "18px"
+      },
+      "xl": {
+        "value": "1.25rem",
+        "type": "fontSizes",
+        "description": "20px"
+      },
+      "2xl": {
+        "value": "1.5rem",
+        "type": "fontSizes",
+        "description": "24px"
+      },
+      "3xl": {
+        "value": "1.875rem",
+        "type": "fontSizes",
+        "description": "30px"
+      },
+      "4xl": {
+        "value": "2.25rem",
+        "type": "fontSizes",
+        "description": "36px"
+      },
+      "5xl": {
+        "value": "3rem",
+        "type": "fontSizes",
+        "description": "48px"
+      },
+      "6xl": {
+        "value": "3.75rem",
+        "type": "fontSizes",
+        "description": "60px"
+      },
+      "7xl": {
+        "value": "4.5rem",
+        "type": "fontSizes",
+        "description": "72px"
+      }
+    },
+    "spacing": {
+      "0": {
+        "value": "0",
+        "type": "spacing"
+      },
+      "1": {
+        "value": "0.25rem",
+        "type": "spacing",
+        "description": "4px"
+      },
+      "2": {
+        "value": "0.5rem",
+        "type": "spacing",
+        "description": "8px"
+      },
+      "3": {
+        "value": "0.75rem",
+        "type": "spacing",
+        "description": "12px"
+      },
+      "4": {
+        "value": "1rem",
+        "type": "spacing",
+        "description": "16px"
+      },
+      "5": {
+        "value": "1.25rem",
+        "type": "spacing",
+        "description": "20px"
+      },
+      "6": {
+        "value": "1.5rem",
+        "type": "spacing",
+        "description": "24px"
+      },
+      "8": {
+        "value": "2rem",
+        "type": "spacing",
+        "description": "32px"
+      },
+      "10": {
+        "value": "2.5rem",
+        "type": "spacing",
+        "description": "40px"
+      },
+      "12": {
+        "value": "3rem",
+        "type": "spacing",
+        "description": "48px"
+      },
+      "16": {
+        "value": "4rem",
+        "type": "spacing",
+        "description": "64px"
+      },
+      "20": {
+        "value": "5rem",
+        "type": "spacing",
+        "description": "80px"
+      },
+      "24": {
+        "value": "6rem",
+        "type": "spacing",
+        "description": "96px"
+      }
+    },
+    "borderRadius": {
+      "none": {
+        "value": "0",
+        "type": "borderRadius"
+      },
+      "sm": {
+        "value": "0.125rem",
+        "type": "borderRadius",
+        "description": "2px"
+      },
+      "default": {
+        "value": "0.25rem",
+        "type": "borderRadius",
+        "description": "4px"
+      },
+      "md": {
+        "value": "0.375rem",
+        "type": "borderRadius",
+        "description": "6px"
+      },
+      "lg": {
+        "value": "0.5rem",
+        "type": "borderRadius",
+        "description": "8px"
+      },
+      "xl": {
+        "value": "0.75rem",
+        "type": "borderRadius",
+        "description": "12px"
+      },
+      "2xl": {
+        "value": "1rem",
+        "type": "borderRadius",
+        "description": "16px"
+      },
+      "3xl": {
+        "value": "1.5rem",
+        "type": "borderRadius",
+        "description": "24px"
+      },
+      "full": {
+        "value": "9999px",
+        "type": "borderRadius"
+      }
+    },
+    "boxShadow": {
+      "xs": {
+        "value": [
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "2",
+            "spread": "0",
+            "color": "rgba(0, 0, 0, 0.05)"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "sm": {
+        "value": [
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "3",
+            "spread": "0",
+            "color": "rgba(0, 0, 0, 0.1)"
+          },
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "2",
+            "spread": "-1",
+            "color": "rgba(0, 0, 0, 0.1)"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "md": {
+        "value": [
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "6",
+            "spread": "-1",
+            "color": "rgba(0, 0, 0, 0.1)"
+          },
+          {
+            "x": "0",
+            "y": "2",
+            "blur": "4",
+            "spread": "-2",
+            "color": "rgba(0, 0, 0, 0.1)"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "lg": {
+        "value": [
+          {
+            "x": "0",
+            "y": "10",
+            "blur": "15",
+            "spread": "-3",
+            "color": "rgba(0, 0, 0, 0.1)"
+          },
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "6",
+            "spread": "-4",
+            "color": "rgba(0, 0, 0, 0.1)"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "xl": {
+        "value": [
+          {
+            "x": "0",
+            "y": "20",
+            "blur": "25",
+            "spread": "-5",
+            "color": "rgba(0, 0, 0, 0.1)"
+          },
+          {
+            "x": "0",
+            "y": "8",
+            "blur": "10",
+            "spread": "-6",
+            "color": "rgba(0, 0, 0, 0.1)"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "2xl": {
+        "value": [
+          {
+            "x": "0",
+            "y": "25",
+            "blur": "50",
+            "spread": "-12",
+            "color": "rgba(0, 0, 0, 0.25)"
+          }
+        ],
+        "type": "boxShadow",
+        "description": "大阴影"
+      },
+      "glow": {
+        "value": [
+          {
+            "x": "0",
+            "y": "0",
+            "blur": "20",
+            "spread": "0",
+            "color": "rgba(59, 130, 246, 0.4)"
+          }
+        ],
+        "type": "boxShadow",
+        "description": "科技感发光效果"
+      },
+      "glow-sm": {
+        "value": [
+          {
+            "x": "0",
+            "y": "0",
+            "blur": "10",
+            "spread": "0",
+            "color": "rgba(59, 130, 246, 0.3)"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "glow-lg": {
+        "value": [
+          {
+            "x": "0",
+            "y": "0",
+            "blur": "30",
+            "spread": "0",
+            "color": "rgba(59, 130, 246, 0.5)"
+          }
+        ],
+        "type": "boxShadow"
+      }
+    },
+    "opacity": {
+      "0": {
+        "value": "0%",
+        "type": "opacity"
+      },
+      "5": {
+        "value": "5%",
+        "type": "opacity"
+      },
+      "10": {
+        "value": "10%",
+        "type": "opacity"
+      },
+      "20": {
+        "value": "20%",
+        "type": "opacity"
+      },
+      "25": {
+        "value": "25%",
+        "type": "opacity"
+      },
+      "30": {
+        "value": "30%",
+        "type": "opacity"
+      },
+      "40": {
+        "value": "40%",
+        "type": "opacity"
+      },
+      "50": {
+        "value": "50%",
+        "type": "opacity"
+      },
+      "60": {
+        "value": "60%",
+        "type": "opacity"
+      },
+      "70": {
+        "value": "70%",
+        "type": "opacity"
+      },
+      "75": {
+        "value": "75%",
+        "type": "opacity"
+      },
+      "80": {
+        "value": "80%",
+        "type": "opacity"
+      },
+      "90": {
+        "value": "90%",
+        "type": "opacity"
+      },
+      "95": {
+        "value": "95%",
+        "type": "opacity"
+      },
+      "100": {
+        "value": "100%",
+        "type": "opacity"
+      }
+    }
+  },
+  "light": {
+    "background": {
+      "default": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "默认背景色"
+      },
+      "secondary": {
+        "value": "#fafafa",
+        "type": "color",
+        "description": "次要背景色"
+      },
+      "tertiary": {
+        "value": "#f4f4f5",
+        "type": "color",
+        "description": "三级背景色"
+      }
+    },
+    "surface": {
+      "default": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "卡片/弹窗背景"
+      },
+      "hover": {
+        "value": "#fafafa",
+        "type": "color",
+        "description": "悬停状态"
+      },
+      "active": {
+        "value": "#f4f4f5",
+        "type": "color",
+        "description": "激活状态"
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "#18181b",
+        "type": "color",
+        "description": "主要文本"
+      },
+      "secondary": {
+        "value": "#52525b",
+        "type": "color",
+        "description": "次要文本"
+      },
+      "tertiary": {
+        "value": "#a1a1aa",
+        "type": "color",
+        "description": "三级文本"
+      },
+      "disabled": {
+        "value": "#d4d4d8",
+        "type": "color",
+        "description": "禁用状态文本"
+      },
+      "inverse": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "反色文本"
+      }
+    },
+    "border": {
+      "default": {
+        "value": "#e4e4e7",
+        "type": "color",
+        "description": "默认边框"
+      },
+      "hover": {
+        "value": "#d4d4d8",
+        "type": "color",
+        "description": "悬停边框"
+      },
+      "focus": {
+        "value": "#3b82f6",
+        "type": "color",
+        "description": "聚焦边框"
+      }
+    },
+    "shadow": {
+      "default": {
+        "value": [
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "6",
+            "spread": "-1",
+            "color": "rgba(0, 0, 0, 0.1)"
+          },
+          {
+            "x": "0",
+            "y": "2",
+            "blur": "4",
+            "spread": "-2",
+            "color": "rgba(0, 0, 0, 0.1)"
+          }
+        ],
+        "type": "boxShadow"
+      }
+    }
+  },
+  "dark": {
+    "background": {
+      "default": {
+        "value": "#09090b",
+        "type": "color",
+        "description": "默认背景色 - Dark Mode"
+      },
+      "secondary": {
+        "value": "#18181b",
+        "type": "color",
+        "description": "次要背景色 - Dark Mode"
+      },
+      "tertiary": {
+        "value": "#27272a",
+        "type": "color",
+        "description": "三级背景色 - Dark Mode"
+      }
+    },
+    "surface": {
+      "default": {
+        "value": "#18181b",
+        "type": "color",
+        "description": "卡片/弹窗背景 - Dark Mode"
+      },
+      "hover": {
+        "value": "#27272a",
+        "type": "color",
+        "description": "悬停状态 - Dark Mode"
+      },
+      "active": {
+        "value": "#3f3f46",
+        "type": "color",
+        "description": "激活状态 - Dark Mode"
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "#fafafa",
+        "type": "color",
+        "description": "主要文本 - Dark Mode"
+      },
+      "secondary": {
+        "value": "#a1a1aa",
+        "type": "color",
+        "description": "次要文本 - Dark Mode"
+      },
+      "tertiary": {
+        "value": "#71717a",
+        "type": "color",
+        "description": "三级文本 - Dark Mode"
+      },
+      "disabled": {
+        "value": "#52525b",
+        "type": "color",
+        "description": "禁用状态文本 - Dark Mode"
+      },
+      "inverse": {
+        "value": "#09090b",
+        "type": "color",
+        "description": "反色文本 - Dark Mode"
+      }
+    },
+    "border": {
+      "default": {
+        "value": "#27272a",
+        "type": "color",
+        "description": "默认边框 - Dark Mode"
+      },
+      "hover": {
+        "value": "#3f3f46",
+        "type": "color",
+        "description": "悬停边框 - Dark Mode"
+      },
+      "focus": {
+        "value": "#60a5fa",
+        "type": "color",
+        "description": "聚焦边框 - Dark Mode"
+      }
+    },
+    "shadow": {
+      "default": {
+        "value": [
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "6",
+            "spread": "-1",
+            "color": "rgba(0, 0, 0, 0.4)"
+          },
+          {
+            "x": "0",
+            "y": "2",
+            "blur": "4",
+            "spread": "-2",
+            "color": "rgba(0, 0, 0, 0.4)"
+          }
+        ],
+        "type": "boxShadow",
+        "description": "Dark Mode 阴影更深"
+      }
+    }
+  },
+  "$themes": [
+    {
+      "id": "light-theme",
+      "name": "Light",
+      "selectedTokenSets": {
+        "global": "source",
+        "light": "enabled"
+      }
+    },
+    {
+      "id": "dark-theme",
+      "name": "Dark",
+      "selectedTokenSets": {
+        "global": "source",
+        "dark": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "light",
+      "dark"
+    ]
+  }
+}

@@ -1,0 +1,352 @@
+/* ===================================
+   物品管理系统 - Design Tokens (CSS Variables)
+   科技感蓝色系 + Light / Dark 双主题
+   =================================== */
+
+:root {
+  /* ===== 主色调 - 科技感蓝色系 ===== */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* ===== 辅助色 - 青色系 ===== */
+  --color-secondary-50: #ecfeff;
+  --color-secondary-100: #cffafe;
+  --color-secondary-200: #a5f3fc;
+  --color-secondary-300: #67e8f9;
+  --color-secondary-400: #22d3ee;
+  --color-secondary-500: #06b6d4;
+  --color-secondary-600: #0891b2;
+  --color-secondary-700: #0e7490;
+  --color-secondary-800: #155e75;
+  --color-secondary-900: #164e63;
+  --color-secondary-950: #083344;
+
+  /* ===== 成功色 - 绿色系 ===== */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-success-800: #166534;
+  --color-success-900: #14532d;
+  --color-success-950: #052e16;
+
+  /* ===== 警告色 - 橙色系 ===== */
+  --color-warning-50: #fff7ed;
+  --color-warning-100: #ffedd5;
+  --color-warning-200: #fed7aa;
+  --color-warning-300: #fdba74;
+  --color-warning-400: #fb923c;
+  --color-warning-500: #f97316;
+  --color-warning-600: #ea580c;
+  --color-warning-700: #c2410c;
+  --color-warning-800: #9a3412;
+  --color-warning-900: #7c2d12;
+  --color-warning-950: #431407;
+
+  /* ===== 错误色 - 红色系 ===== */
+  --color-error-50: #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-200: #fecaca;
+  --color-error-300: #fca5a5;
+  --color-error-400: #f87171;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+  --color-error-700: #b91c1c;
+  --color-error-800: #991b1b;
+  --color-error-900: #7f1d1d;
+  --color-error-950: #450a0a;
+
+  /* ===== 中性色 - 灰度系 ===== */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e4e4e7;
+  --color-neutral-300: #d4d4d8;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-500: #71717a;
+  --color-neutral-600: #52525b;
+  --color-neutral-700: #3f3f46;
+  --color-neutral-800: #27272a;
+  --color-neutral-900: #18181b;
+  --color-neutral-950: #09090b;
+
+  /* ===== Light Mode 主题色 ===== */
+  --color-background-default: #ffffff;
+  --color-background-secondary: #fafafa;
+  --color-background-tertiary: #f4f4f5;
+
+  --color-surface-default: #ffffff;
+  --color-surface-hover: #fafafa;
+  --color-surface-active: #f4f4f5;
+
+  --color-text-primary: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-tertiary: #a1a1aa;
+  --color-text-disabled: #d4d4d8;
+  --color-text-inverse: #ffffff;
+
+  --color-border-default: #e4e4e7;
+  --color-border-hover: #d4d4d8;
+  --color-border-focus: #3b82f6;
+
+  /* ===== 字体系统 ===== */
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-family-mono: 'JetBrains Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Display 字体 */
+  --font-size-display-1: 4.5rem;    /* 72px */
+  --font-size-display-2: 3.75rem;   /* 60px */
+  --font-size-display-3: 3rem;      /* 48px */
+
+  /* Heading 字体 */
+  --font-size-heading-1: 2.25rem;   /* 36px */
+  --font-size-heading-2: 1.875rem;  /* 30px */
+  --font-size-heading-3: 1.5rem;    /* 24px */
+  --font-size-heading-4: 1.25rem;   /* 20px */
+  --font-size-heading-5: 1.125rem;  /* 18px */
+  --font-size-heading-6: 1rem;      /* 16px */
+
+  /* Body 字体 */
+  --font-size-body-lg: 1.125rem;    /* 18px */
+  --font-size-body: 1rem;           /* 16px */
+  --font-size-body-sm: 0.875rem;    /* 14px */
+  --font-size-body-xs: 0.75rem;     /* 12px */
+
+  /* Label 字体 */
+  --font-size-label: 0.875rem;      /* 14px */
+  --font-size-label-sm: 0.75rem;    /* 12px */
+
+  /* 字重 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 行高 */
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* 字间距 */
+  --letter-spacing-tighter: -0.02em;
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.01em;
+
+  /* ===== 间距系统 ===== */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-5: 1.25rem;   /* 20px */
+  --spacing-6: 1.5rem;    /* 24px */
+  --spacing-8: 2rem;      /* 32px */
+  --spacing-10: 2.5rem;   /* 40px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+  --spacing-20: 5rem;     /* 80px */
+  --spacing-24: 6rem;     /* 96px */
+
+  /* ===== 圆角系统 ===== */
+  --border-radius-none: 0;
+  --border-radius-sm: 0.125rem;     /* 2px */
+  --border-radius-default: 0.25rem; /* 4px */
+  --border-radius-md: 0.375rem;     /* 6px */
+  --border-radius-lg: 0.5rem;       /* 8px */
+  --border-radius-xl: 0.75rem;      /* 12px */
+  --border-radius-2xl: 1rem;        /* 16px */
+  --border-radius-3xl: 1.5rem;      /* 24px */
+  --border-radius-full: 9999px;
+
+  /* ===== 阴影系统 - Light Mode ===== */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  /* 科技感发光效果 */
+  --shadow-glow-sm: 0 0 10px rgb(59 130 246 / 0.3);
+  --shadow-glow: 0 0 20px rgb(59 130 246 / 0.4);
+  --shadow-glow-lg: 0 0 30px rgb(59 130 246 / 0.5);
+
+  /* ===== 过渡动画 ===== */
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 300ms;
+
+  --transition-timing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-timing-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-timing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ===== Z-Index 层级 ===== */
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+
+  /* ===== 断点系统 ===== */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-3xl: 1920px;
+}
+
+/* ===================================
+   Dark Mode 主题
+   =================================== */
+.dark,
+[data-theme="dark"] {
+  /* Dark Mode 背景色 */
+  --color-background-default: #09090b;
+  --color-background-secondary: #18181b;
+  --color-background-tertiary: #27272a;
+
+  /* Dark Mode 表面色 */
+  --color-surface-default: #18181b;
+  --color-surface-hover: #27272a;
+  --color-surface-active: #3f3f46;
+
+  /* Dark Mode 文本色 */
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-tertiary: #71717a;
+  --color-text-disabled: #52525b;
+  --color-text-inverse: #09090b;
+
+  /* Dark Mode 边框色 */
+  --color-border-default: #27272a;
+  --color-border-hover: #3f3f46;
+  --color-border-focus: #60a5fa;
+
+  /* Dark Mode 阴影系统 */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+/* ===================================
+   响应式媒体查询（CSS 自定义属性版本）
+   =================================== */
+@media (max-width: 639px) {
+  :root {
+    --current-breakpoint: 'xs';
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  :root {
+    --current-breakpoint: 'sm';
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --current-breakpoint: 'md';
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root {
+    --current-breakpoint: 'lg';
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+  :root {
+    --current-breakpoint: 'xl';
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --current-breakpoint: '2xl';
+  }
+}
+
+/* ===================================
+   工具类
+   =================================== */
+
+/* 文本样式 */
+.text-display-1 {
+  font-size: var(--font-size-display-1);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tighter);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-heading-1 {
+  font-size: var(--font-size-heading-1);
+  line-height: 1.25;
+  letter-spacing: var(--letter-spacing-tight);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-body {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.text-label {
+  font-size: var(--font-size-label);
+  line-height: 1.4;
+  letter-spacing: var(--letter-spacing-wide);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 颜色工具类 */
+.bg-surface {
+  background-color: var(--color-surface-default);
+}
+
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* 边框工具类 */
+.border-default {
+  border: 1px solid var(--color-border-default);
+}
+
+.border-focus {
+  border-color: var(--color-border-focus);
+}
+
+/* 阴影工具类 */
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* 过渡动画工具类 */
+.transition-base {
+  transition-duration: var(--transition-duration-base);
+  transition-timing-function: var(--transition-timing-default);
+}

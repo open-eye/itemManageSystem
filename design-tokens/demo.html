@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物品管理系统 - Design Tokens 演示</title>
+
+  <!-- 引入 Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 引入 Inter 和 JetBrains Mono 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- 引入自定义 Design Tokens -->
+  <link rel="stylesheet" href="design-tokens.css">
+
+  <style>
+    body {
+      font-family: var(--font-family-sans);
+    }
+
+    .code {
+      font-family: var(--font-family-mono);
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-dark-background-default text-text-primary dark:text-dark-text-primary transition-colors">
+
+  <!-- 导航栏 -->
+  <nav class="sticky top-0 z-50 bg-white/80 dark:bg-dark-surface-default/80 backdrop-blur-md border-b border-border-default dark:border-dark-border-default">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
+          <span class="text-white font-bold">物</span>
+        </div>
+        <span class="text-heading-6 font-semibold">物品管理系统</span>
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="px-4 py-2 rounded-lg bg-neutral-100 dark:bg-dark-surface-hover hover:bg-neutral-200 dark:hover:bg-dark-surface-active transition-colors"
+      >
+        <span class="dark:hidden">🌙 切换到暗色模式</span>
+        <span class="hidden dark:inline">🌞 切换到亮色模式</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container mx-auto px-4 py-12">
+
+    <!-- 标题区域 -->
+    <section class="text-center mb-16">
+      <h1 class="text-display-3 mb-4">Design Tokens 演示</h1>
+      <p class="text-body-lg text-text-secondary dark:text-dark-text-secondary max-w-2xl mx-auto">
+        科技感蓝色系设计系统，支持 Light / Dark 双主题切换
+      </p>
+    </section>
+
+    <!-- 颜色系统 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">🎨 颜色系统</h2>
+
+      <!-- 主色调 -->
+      <div class="mb-8">
+        <h3 class="text-heading-4 mb-4">主色调 - Primary</h3>
+        <div class="grid grid-cols-5 md:grid-cols-11 gap-2">
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-50 mb-2"></div>
+            <p class="text-xs text-text-secondary">50</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-100 mb-2"></div>
+            <p class="text-xs text-text-secondary">100</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-200 mb-2"></div>
+            <p class="text-xs text-text-secondary">200</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-300 mb-2"></div>
+            <p class="text-xs text-text-secondary">300</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-400 mb-2"></div>
+            <p class="text-xs text-text-secondary">400</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-500 shadow-glow mb-2"></div>
+            <p class="text-xs font-semibold text-primary-600">500</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-600 mb-2"></div>
+            <p class="text-xs text-text-secondary">600</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-700 mb-2"></div>
+            <p class="text-xs text-text-secondary">700</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-800 mb-2"></div>
+            <p class="text-xs text-text-secondary">800</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-900 mb-2"></div>
+            <p class="text-xs text-text-secondary">900</p>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-primary-950 mb-2"></div>
+            <p class="text-xs text-text-secondary">950</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 语义色 -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-success-50 dark:bg-success-900/20 border-l-4 border-success-500">
+          <h4 class="text-heading-6 text-success-700 dark:text-success-400 mb-2">Success</h4>
+          <p class="text-sm text-success-600 dark:text-success-300">成功状态提示</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-warning-50 dark:bg-warning-900/20 border-l-4 border-warning-500">
+          <h4 class="text-heading-6 text-warning-700 dark:text-warning-400 mb-2">Warning</h4>
+          <p class="text-sm text-warning-600 dark:text-warning-300">警告状态提示</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-error-50 dark:bg-error-900/20 border-l-4 border-error-500">
+          <h4 class="text-heading-6 text-error-700 dark:text-error-400 mb-2">Error</h4>
+          <p class="text-sm text-error-600 dark:text-error-300">错误状态提示</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-secondary-50 dark:bg-secondary-900/20 border-l-4 border-secondary-500">
+          <h4 class="text-heading-6 text-secondary-700 dark:text-secondary-400 mb-2">Info</h4>
+          <p class="text-sm text-secondary-600 dark:text-secondary-300">信息状态提示</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 按钮组件 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">🔘 按钮组件</h2>
+
+      <div class="space-y-6">
+        <!-- Primary 按钮 -->
+        <div>
+          <h3 class="text-heading-5 mb-3">Primary Buttons</h3>
+          <div class="flex flex-wrap gap-3">
+            <button class="bg-primary-500 hover:bg-primary-600 active:bg-primary-700 text-white px-6 py-3 rounded-lg shadow-md hover:shadow-lg hover:shadow-glow-sm transition-all font-medium">
+              主要按钮
+            </button>
+            <button class="bg-primary-100 hover:bg-primary-200 text-primary-700 px-6 py-3 rounded-lg transition-colors font-medium">
+              次要按钮
+            </button>
+            <button class="bg-transparent hover:bg-primary-50 text-primary-600 px-6 py-3 rounded-lg border-2 border-primary-500 hover:border-primary-600 transition-all font-medium">
+              Ghost 按钮
+            </button>
+          </div>
+        </div>
+
+        <!-- 不同尺寸 -->
+        <div>
+          <h3 class="text-heading-5 mb-3">Button Sizes</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <button class="bg-primary-500 hover:bg-primary-600 text-white px-3 py-1.5 rounded text-sm font-medium">
+              小按钮
+            </button>
+            <button class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-md font-medium">
+              中按钮
+            </button>
+            <button class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-medium">
+              大按钮
+            </button>
+          </div>
+        </div>
+
+        <!-- 状态按钮 -->
+        <div>
+          <h3 class="text-heading-5 mb-3">Button States</h3>
+          <div class="flex flex-wrap gap-3">
+            <button class="bg-success-500 hover:bg-success-600 text-white px-6 py-3 rounded-lg font-medium">
+              成功
+            </button>
+            <button class="bg-warning-500 hover:bg-warning-600 text-white px-6 py-3 rounded-lg font-medium">
+              警告
+            </button>
+            <button class="bg-error-500 hover:bg-error-600 text-white px-6 py-3 rounded-lg font-medium">
+              错误
+            </button>
+            <button class="bg-neutral-400 text-white px-6 py-3 rounded-lg cursor-not-allowed" disabled>
+              禁用
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 卡片组件 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">📦 卡片组件</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 基础卡片 -->
+        <div class="bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-xl shadow-md dark:shadow-dark-md p-6 hover:shadow-lg dark:hover:shadow-dark-lg transition-shadow">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <span class="text-2xl">📦</span>
+            </div>
+            <div>
+              <h3 class="text-heading-5">物品名称</h3>
+              <p class="text-sm text-text-secondary dark:text-dark-text-secondary">ID: #12345</p>
+            </div>
+          </div>
+          <p class="text-body-sm text-text-secondary dark:text-dark-text-secondary mb-4">
+            这是物品的详细描述信息，包含了物品的基本属性和状态。
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 bg-success-100 dark:bg-success-900/30 text-success-700 dark:text-success-400 text-xs font-medium rounded-full">
+              正常
+            </span>
+            <button class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+              查看详情 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 图片卡片 -->
+        <div class="bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-40 bg-gradient-to-br from-primary-400 to-secondary-500 flex items-center justify-center">
+            <span class="text-6xl">🖼️</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-heading-5 mb-2">带图片的卡片</h3>
+            <p class="text-sm text-text-secondary dark:text-dark-text-secondary">
+              这是一个带有图片展示的卡片组件示例。
+            </p>
+          </div>
+        </div>
+
+        <!-- 交互卡片 -->
+        <div class="bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-xl shadow-md p-6">
+          <h3 class="text-heading-5 mb-4">快捷操作</h3>
+          <div class="space-y-3">
+            <button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-neutral-50 dark:hover:bg-dark-surface-hover transition-colors">
+              <div class="w-8 h-8 bg-primary-100 dark:bg-primary-900/30 rounded flex items-center justify-center">
+                <span>➕</span>
+              </div>
+              <span class="text-sm font-medium">添加物品</span>
+            </button>
+            <button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-neutral-50 dark:hover:bg-dark-surface-hover transition-colors">
+              <div class="w-8 h-8 bg-secondary-100 dark:bg-secondary-900/30 rounded flex items-center justify-center">
+                <span>🔍</span>
+              </div>
+              <span class="text-sm font-medium">搜索物品</span>
+            </button>
+            <button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-neutral-50 dark:hover:bg-dark-surface-hover transition-colors">
+              <div class="w-8 h-8 bg-success-100 dark:bg-success-900/30 rounded flex items-center justify-center">
+                <span>📊</span>
+              </div>
+              <span class="text-sm font-medium">数据统计</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 表单组件 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">📝 表单组件</h2>
+
+      <div class="max-w-2xl bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-xl shadow-md p-6">
+        <form class="space-y-6">
+          <!-- 文本输入 -->
+          <div>
+            <label class="block text-label font-medium mb-2">物品名称</label>
+            <input
+              type="text"
+              placeholder="请输入物品名称"
+              class="w-full bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-lg px-4 py-3 text-body placeholder:text-text-tertiary focus:outline-none focus:border-primary-500 dark:focus:border-primary-400 transition-colors"
+            >
+          </div>
+
+          <!-- 文本域 -->
+          <div>
+            <label class="block text-label font-medium mb-2">物品描述</label>
+            <textarea
+              rows="4"
+              placeholder="请输入物品描述"
+              class="w-full bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-lg px-4 py-3 text-body placeholder:text-text-tertiary focus:outline-none focus:border-primary-500 dark:focus:border-primary-400 transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <!-- 选择框 -->
+          <div>
+            <label class="block text-label font-medium mb-2">物品分类</label>
+            <select class="w-full bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-lg px-4 py-3 text-body focus:outline-none focus:border-primary-500 dark:focus:border-primary-400 transition-colors">
+              <option>请选择分类</option>
+              <option>电子产品</option>
+              <option>办公用品</option>
+              <option>生活用品</option>
+            </select>
+          </div>
+
+          <!-- 复选框 -->
+          <div>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" class="w-5 h-5 rounded border-border-default dark:border-dark-border-default text-primary-500 focus:ring-primary-500">
+              <span class="text-body">我已阅读并同意服务条款</span>
+            </label>
+          </div>
+
+          <!-- 按钮 -->
+          <div class="flex gap-3">
+            <button type="submit" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+              提交
+            </button>
+            <button type="reset" class="px-6 py-3 rounded-lg border border-border-default dark:border-dark-border-default hover:bg-neutral-50 dark:hover:bg-dark-surface-hover transition-colors">
+              重置
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 徽章和标签 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">🏷️ 徽章和标签</h2>
+
+      <div class="space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-sm font-medium rounded-full">
+            Primary
+          </span>
+          <span class="px-3 py-1 bg-secondary-100 dark:bg-secondary-900/30 text-secondary-700 dark:text-secondary-400 text-sm font-medium rounded-full">
+            Secondary
+          </span>
+          <span class="px-3 py-1 bg-success-100 dark:bg-success-900/30 text-success-700 dark:text-success-400 text-sm font-medium rounded-full">
+            Success
+          </span>
+          <span class="px-3 py-1 bg-warning-100 dark:bg-warning-900/30 text-warning-700 dark:text-warning-400 text-sm font-medium rounded-full">
+            Warning
+          </span>
+          <span class="px-3 py-1 bg-error-100 dark:bg-error-900/30 text-error-700 dark:text-error-400 text-sm font-medium rounded-full">
+            Error
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-primary-500 text-white text-sm font-medium rounded">
+            实心标签
+          </span>
+          <span class="px-3 py-1 border-2 border-primary-500 text-primary-600 text-sm font-medium rounded">
+            边框标签
+          </span>
+          <span class="px-3 py-1 bg-gradient-to-r from-primary-500 to-secondary-500 text-white text-sm font-medium rounded-full">
+            渐变标签
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 字体系统 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">🔤 字体系统</h2>
+
+      <div class="space-y-6 bg-white dark:bg-dark-surface-default border border-border-default dark:border-dark-border-default rounded-xl p-6">
+        <div>
+          <p class="text-xs text-text-tertiary mb-2 code">Display 1 - 72px</p>
+          <p class="text-display-1">物品管理系统</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-text-tertiary mb-2 code">Heading 1 - 36px</p>
+          <p class="text-heading-1">一级标题示例</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-text-tertiary mb-2 code">Heading 2 - 30px</p>
+          <p class="text-heading-2">二级标题示例</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-text-tertiary mb-2 code">Heading 3 - 24px</p>
+          <p class="text-heading-3">三级标题示例</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-text-tertiary mb-2 code">Body - 16px</p>
+          <p class="text-body">这是正文字体示例，用于大部分文本内容展示。Inter 字体提供了优秀的可读性和现代感。</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-text-tertiary mb-2 code">Body Small - 14px</p>
+          <p class="text-body-sm">这是小号正文字体，常用于辅助信息和说明文字。</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-text-tertiary mb-2 code">Code - JetBrains Mono</p>
+          <p class="text-body code">const theme = useTheme(); // 使用等宽字体展示代码</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 阴影系统 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">🌫️ 阴影系统</h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-white dark:bg-dark-surface-default rounded-xl p-6 shadow-sm dark:shadow-dark-sm text-center">
+          <p class="text-sm font-medium mb-2">Shadow SM</p>
+          <p class="text-xs text-text-tertiary">小阴影</p>
+        </div>
+
+        <div class="bg-white dark:bg-dark-surface-default rounded-xl p-6 shadow-md dark:shadow-dark-md text-center">
+          <p class="text-sm font-medium mb-2">Shadow MD</p>
+          <p class="text-xs text-text-tertiary">中等阴影</p>
+        </div>
+
+        <div class="bg-white dark:bg-dark-surface-default rounded-xl p-6 shadow-lg dark:shadow-dark-lg text-center">
+          <p class="text-sm font-medium mb-2">Shadow LG</p>
+          <p class="text-xs text-text-tertiary">大阴影</p>
+        </div>
+
+        <div class="bg-white dark:bg-dark-surface-default rounded-xl p-6 shadow-xl dark:shadow-dark-xl text-center">
+          <p class="text-sm font-medium mb-2">Shadow XL</p>
+          <p class="text-xs text-text-tertiary">超大阴影</p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <h3 class="text-heading-5 mb-4">科技感发光效果</h3>
+        <div class="bg-white dark:bg-dark-surface-default rounded-xl p-6 shadow-glow text-center inline-block">
+          <p class="text-sm font-medium">Shadow Glow</p>
+          <p class="text-xs text-text-tertiary">科技感发光阴影</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 响应式布局 -->
+    <section class="mb-16">
+      <h2 class="text-heading-2 mb-6">📱 响应式布局</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="bg-primary-100 dark:bg-primary-900/30 rounded-lg p-6 text-center">
+          <p class="font-semibold text-primary-700 dark:text-primary-400">1</p>
+        </div>
+        <div class="bg-secondary-100 dark:bg-secondary-900/30 rounded-lg p-6 text-center">
+          <p class="font-semibold text-secondary-700 dark:text-secondary-400">2</p>
+        </div>
+        <div class="bg-success-100 dark:bg-success-900/30 rounded-lg p-6 text-center">
+          <p class="font-semibold text-success-700 dark:text-success-400">3</p>
+        </div>
+        <div class="bg-warning-100 dark:bg-warning-900/30 rounded-lg p-6 text-center">
+          <p class="font-semibold text-warning-700 dark:text-warning-400">4</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-text-secondary dark:text-dark-text-secondary mt-4">
+        💡 提示：调整浏览器窗口大小查看响应式效果
+      </p>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-50 dark:bg-dark-surface-default border-t border-border-default dark:border-dark-border-default py-8">
+    <div class="container mx-auto px-4 text-center">
+      <p class="text-sm text-text-secondary dark:text-dark-text-secondary">
+        物品管理系统 Design Tokens © 2026 | 基于 Tailwind CSS 构建
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // 主题切换功能
+    const themeToggle = document.getElementById('theme-toggle');
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+
+      // 保存主题偏好
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // 加载保存的主题
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    // 监听系统主题变化
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        document.documentElement.classList.toggle('dark', e.matches);
+      }
+    });
+  </script>
+
+</body>
+</html>
