@@ -1,0 +1,126 @@
+# Docker Compose 开发环境覆盖配置
+# 此文件会覆盖 docker-compose.yml 中的配置，# 使用方法: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  # PostgreSQL 开发配置
+  postgres:
+    environment:
+      POSTGRES_DB: item_manager
+      POSTGRES_USER: item_manager
+      POSTGRES_PASSWORD: item_manager_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init-scripts/postgres:/docker-entrypoint-initdb.d
+    command:
+      - "postgres"
+      - "-c"
+      - "log_statement=all"
+      - "-c"
+      - "log_duration=on"
+
+  # Redis 开发配置
+  redis:
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --loglevel debug
+
+  # RabbitMQ 开发配置
+  rabbitmq:
+    environment:
+      RABBITMQ_DEFAULT_USER: item_manager
+      RABBITMQ_DEFAULT_PASS: item_manager_dev_password
+    ports:
+      - "5672:5672"   # AMQP 端口
+      - "15672:15672" # 管理界面端口
+    volumes:
+      - ./init-scripts/rabbitmq:/etc/rabbitmq
+
+  # MinIO 开发配置
+  minio:
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin_dev_password
+    ports:
+      - "9000:9000"  # API 端口
+      - "9001:9001"  # Console 端口
+    command: server /data --console-address ":9001"
+    volumes:
+      - ./init-scripts/minio:/init-scripts
+
+  # Meilisearch 开发配置
+  meilisearch:
+    environment:
+      MEILI_MASTER_KEY: item_manager_meili_master_key_dev
+      MEILI_ENV: development
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "7700:7700"
+
+  # 后端服务（开发模式）
+  backend:
+    image: eclipse-temurin:21-jdk
+    container_name: item-manager-backend-dev
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ../services/backend:/app
+      - ~/.m2:/root/.m2:cached
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: item_manager
+      DB_USERNAME: item_manager
+      DB_PASSWORD: item_manager_dev_password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: item_manager
+      RABBITMQ_PASSWORD: item_manager_dev_password
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin_dev_password
+      MEILISEARCH_HOST: http://meilisearch:7700
+      MEILISEARCH_API_KEY: item_manager_meili_master_key_dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      meilisearch:
+        condition: service_healthy
+    command: >
+      bash -c "mvn spring-boot:run -Dspring-boot.run.arguments='--server.port=8080'"
+    networks:
+      - item-manager-network
+
+  # AI 服务（开发模式）
+  ai-service:
+    image: python:3.11-slim
+    container_name: item-manager-ai-service-dev
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ../services/ai-service:/app
+    ports:
+      - "8000:8000"
+    environment:
+      DEBUG: "true"
+      OLLAMA_HOST: http://host.docker.internal:11434
+      OLLAMA_MODEL: llava:13b
+      CORS_ORIGINS: http://localhost:3000,http://localhost:8080
+    command: >
+      bash -c "pip install --no-cache-dir -r requirements.txt &&
+               uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload"
+    networks:
+      - item-manager-network
